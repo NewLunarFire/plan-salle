@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeatPlan preview page</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <style type="text/css">
+    .container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-around;
+      gap: 1vw;
+    }
+
+    .konvajs-content {
+        box-shadow: 
+            0 8px 16px rgba(0, 0, 0, 0.2),
+            0 16px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    
+    #app, #app-svg {
+      width: 800px;
+      height: 300px;
+      flex-shrink: 0;
+      margin-bottom: 3vh;
+
+      box-shadow: 
+            0 8px 16px rgba(0, 0, 0, 0.2),
+            0 16px 32px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <h1>SeatPlan preview page</h1>
+  <p>Cette page démontre 2 exemples de technologies qui peuvent être utilisées pour le plan de sièges: Canvas et SVG</p>
+
+  <div class="container">
+    <div id="app"></div>
+    <div id="app-svg"></div>
+  </div>
+
+  <p>Les deux sections sont faits avec VueJS. Celui de gauche utilise un canvas et la librairie <a href="https://konvajs.org/">Konva</a> pour dessiner dessus. Celui de droit utilise des éléments SVG.</p>
+  <p>Les deux démos démontrent les éléments suivants:</p>
+  <h3>VueJS et propriétés réactives</h3>
+  <p>
+    Les deux composants sont faits avec VueJS et sont séparés. On leur passe une liste de "sièges" en entrée comme propriété réactive, et les changements à un se réflètent dans l'autre.
+  </p>
+  <h3>Formes et couleurs de base</h3>
+  <p>
+    Les données passées en entrée sont réflétées avec des formes et des couleurs de base. On peut cliquer sur une forme pour changer sa couleur. En cliquant avec Ctrl enfoncé, on peut changer la forme.
+  </p>
+  <h3>Animations</h3>
+  <p>
+    Lorsqu'on change la couleur d'une pastille, on a une petite animation qui joue pour faire la transition vers la nouvelle couleur.
+  </p>
+  <h3>Path SVG</h3>
+  <p>
+    Les deux composants peuvent dessiner des formes selon le format Path de SVG 2. Ici on l'a utilisé pour dessiner le symbole internation d'accessibilité, la chaise roulante.
+  </p>
+  <h3>Images raster</h3>
+  <p>
+    Les deux composants peuvent dessiner une image raster au besoin. Ici on a mis un arrière-plan de nuage.
+  </p>
+  <h3>
+    Intégration
+  </h3>
+  <p>
+    Les deux composants peuvent s'incorporer dans une page HTML bien simple, il n'est pas nécessaire d'avoir une Single-Page Application pour utiliser Vue.
+  </p>
+  
+
+  <script src="./dist/my-vue-component.umd.js"></script>
+  <script>
+    const { SeatPlanSVG } = MyVueComponent
+
+    const colors = ['#0000CC', 'navy', 'darkred', '#990000', 'darkgreen', 'forestgreen', '#6600CC', '#990099', 'teal', 'darkorange']
+    const shapes = ['circle', 'square', 'hexagon', 'triangle']
+
+    const seats = [...Array(colors.length).keys()].map(i => i + 1).map(i => ({
+      index: i,
+      x: i * 30,
+      y: 50,
+      color: colors[0],
+      shape: shapes[0]
+    }))
+
+    const props = Vue.reactive({ seats })
+
+    Vue.createApp(SeatPlanSVG, props).mount('#app-svg')
+    MyVueComponent.mount(Vue, '#app', props);
+  </script>
+</body>
+</html>
